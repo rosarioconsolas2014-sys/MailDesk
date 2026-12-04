@@ -19,22 +19,27 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Configurar Node
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Instalar dependencias
-        run: npm install
+        run: npm ci
 
       - name: Compilar MailDesk
         run: npm run build
 
-      - uses: actions/configure-pages@v5
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Crear artefacto
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: ./dist
 
   deploy:
@@ -44,5 +49,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Publicar MailDesk
+        id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
