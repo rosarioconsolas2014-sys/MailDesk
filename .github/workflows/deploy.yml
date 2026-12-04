@@ -28,7 +28,7 @@ jobs:
           node-version: 22
 
       - name: Instalar dependencias
-        run: npm ci
+        run: npm install
 
       - name: Compilar MailDesk
         run: npm run build
