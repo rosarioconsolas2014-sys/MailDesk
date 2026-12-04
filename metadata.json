@@ -1,0 +1,6 @@
+{
+  "name": "MailDesk",
+  "description": "Gestor profesional de correos electrónicos y descarga organizada de mensajes y archivos adjuntos con interfaz estilo Windows 11.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
